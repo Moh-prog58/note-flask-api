@@ -21,14 +21,15 @@ def create_app():
     
     api = Api(app)
     
-    from app.routes.auth import Register, Login, Logout, CheckSession
+    from app.routes.auth import Signup, Login, Logout, CheckSession
     from app.routes.notes import NoteList, NoteResource
     
-    api.add_resource(Register, '/api/register')
-    api.add_resource(Login, '/api/login')
-    api.add_resource(Logout, '/api/logout')
-    api.add_resource(CheckSession, '/api/check_session')
-    api.add_resource(NoteList, '/api/notes')
-    api.add_resource(NoteResource, '/api/notes/<int:note_id>')
+    # No /api prefix - frontend calls these directly
+    api.add_resource(Signup, '/signup')
+    api.add_resource(Login, '/login')
+    api.add_resource(Logout, '/logout')
+    api.add_resource(CheckSession, '/check_session')
+    api.add_resource(NoteList, '/notes')
+    api.add_resource(NoteResource, '/notes/<int:note_id>')
     
     return app
