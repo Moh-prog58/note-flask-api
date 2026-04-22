@@ -1,77 +1,117 @@
--A simple Flask REST API backend for a personal Notes app with full user authentication.
+Notes Productivity API
+- A simple Flask REST API backend for a personal Notes app with full user authentication.
 
--Users can register, log in, and manage their personal notes. Each user can only see and edit their own notes.
+Description
+- Users can register, log in, and manage their personal notes. Each user can only see and edit their own notes.
 
--Installation:
- -pip install -r requirements.txt
- -flask db init
- -flask db migrate
- -flask db upgrade
- -python seed.py
+Installation
+- pip install -r requirements.txt
+- pip install python-dotenv
+- python seed.py
 
--after python run.py
 
-register
--copy the url given
--go to Postman
--add a new HTTP request
--name it register
--method POST
--paste the URL and add /api/register
--then go to body select raw and pick JSON
--enter your details, i.e 
+Run the App
+-python run.py
+
+Register
+- Add a new HTTP request
+- Name it: register
+- Method: POST
+- URL: http://127.0.0.1:5000/signup
+- Go to Body → select raw → pick JSON
+- Enter your details:
+{
+  "username": "Amos Muraki",
+  "password": "woo123",
+  "password_confirmation": "woo123"
+}
+- Then send
+- Output: `{"id": 1, "username": "Amos Muraki"}`
+
+Login
+- Add a new HTTP request
+- Name it: login
+- Method: POST
+- URL: http://127.0.0.1:5000/login
+- Go to Body → select raw → pick JSON
+- Enter the same details as register:
 {
   "username": "Amos Muraki",
   "password": "woo123"
 }
--then send
--output:   "message": "User created successfully"
+- Then send
+- Output: `{"id": 1, "username": "Amos Muraki"}`
 
-login
--add a new HTTP request
--name it login
--method POST
--paste the same URL but add /api/login
--then go to body select raw and pick JSON
--Enter the same details as the register
-{
-  "username": "Amos Muraki",
-  "password": "woo123"
-}
--then send
--output:  "message": "Login successful."
+Check Session
+- Add a new HTTP request
+- Name it: check session
+- Method: GET
+- URL: http://127.0.0.1:5000/check_session
+- Then send
+- Output: `{"id": 1, "username": "Amos Muraki"}`
 
-add notes
--add a new HTTP request
--name it, create notes
--method POST
--paste the same URL but add /api/notes
--then go to body select raw and pick JSON
--write your note
+Create Note
+- Add a new HTTP request
+- Name it: create note
+- Method: POST
+- URL: http://127.0.0.1:5000/notes
+- Go to Body → select raw → pick JSON
+- Write your note:
 {
   "title": "stand up",
   "content": "join class at 8:50 am"
 }
--then send
--output: "message": "Note created successfully",
-         "id": 6
+- Then send
+- Output: `{"message": "Note created successfully", "id": 6}`
 
-checking notea
--add a new HTTP request
--name it check notes
--method GET
--paste the same URL but add /api/notes
--then send
--output: "id": 5,
-        "title": "stand up",
-        "content": "Be ready to join",
-        "created_at": "2026-04-20T10:38:21.737471"
+Get All Notes (with Pagination)
+- Add a new HTTP request
+- Name it: get notes
+- Method: GET
+- URL: http://127.0.0.1:5000/notes?page=1
+- Then send
+- Output:
+{
+  "notes": [
+    {
+      "id": 1,
+      "title": "stand up",
+      "content": "join class at 8:50 am",
+      "created_at": "2026-04-20T10:38:21.737471"
+    }
+  ],
+  "total": 1,
+  "pages": 1,
+  "current_page": 1
+} 
 
-deleting notes
--add a new HTTP request
--name it delete
--method DELETE
--paste the same URL but add /api/notes and add the id of the note you are deleting /5
--then send
--output: message": "Note deleted successfully."
+Update Note
+- Add a new HTTP request
+- Name it: update note
+- Method: PUT
+- URL: http://127.0.0.1:5000/notes/1
+- Go to Body → select raw → pick JSON
+- Enter the updated details:
+{
+  "title": "updated title",
+  "content": "updated content"
+}
+- Then send
+- Output: `{"message": "Note updated successfully"}`
+
+ Delete Note
+- Add a new HTTP request
+- Name it: delete
+- Method: DELETE
+- URL: http://127.0.0.1:5000/notes/1
+- Then send
+- Output: `{"message": "Note deleted successfully"}`
+
+Logout
+- Add a new HTTP request
+- Name it: logout
+- Method: DELETE
+- URL: http://127.0.0.1:5000/logout
+- Then send
+- Output: `{}`
 
