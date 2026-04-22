@@ -24,7 +24,6 @@ def create_app():
     from app.routes.auth import Signup, Login, Logout, CheckSession
     from app.routes.notes import NoteList, NoteResource
     
-    # No /api prefix - frontend calls these directly
     api.add_resource(Signup, '/signup')
     api.add_resource(Login, '/login')
     api.add_resource(Logout, '/logout')
